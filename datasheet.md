@@ -4,29 +4,25 @@
 > **Modèle Gebru et al. (2018), 7 sections, 2 pages max.**
 > Signée binôme.
 
-**Auteurs** : <prénom1>, <prénom2>
-**Date** : <date>
+**Auteurs** : Étienne, Franck
+**Date** : 16/07/2
 **Version** : v1.0.0
 
 ## 1. Motivation
 
-> Pourquoi ce dataset existe ? Qui l'a créé ?
+Fiches employé de l'entreprise. 
+Rédigé par le département ressources humaines (Athéna RH), dont les managers de ressources (commentaires). 
 
-- ...
 
 ## 2. Composition
 
-> Combien d'observations, quelles colonnes, types, distribution cible,
-> **variables sensibles signalées explicitement**, + le résumé du
-> verdict éthique (DI les plus problématiques).
-
-| Aspect | Valeur |
-|---|---|
-| Nombre de lignes | ... |
-| Nombre de colonnes | 16 (14 features UCI + cible `income` + `manager_comments` synthétique) |
-| Cible | `income` : `<=50K` / `>50K` |
-| Distribution cible | ... |
-| Variables sensibles | `sex`, `race`, `native_country`, `marital_status` |
+| Aspect              | Valeur                                                                |
+|---------------------|-----------------------------------------------------------------------|
+| Nombre de lignes    | 32561                                                                 |
+| Nombre de colonnes  | 16 (14 features UCI + cible `income` + `manager_comments` synthétique) |
+| Cible               | `income` : `<=50K` / `>50K`                                           |
+| Distribution cible  |  <=50K : 76% ;  >50K 24%                                              |
+| Variables sensibles | `sex`, `race`, `native_country`, `marital_status`                     |
 
 **Schéma des colonnes** :
 
@@ -46,29 +42,37 @@
 | `income` (cible) | str | `<=50K`, `>50K` |
 | `manager_comments` | str | Texte libre **avec PII** — à anonymiser en async |
 
+
 **Résumé verdict éthique** :
-- DI le plus problématique : ...
-- Intersectionnalités notables : ...
+- DI le plus problématique : 
+  - age (0.04), défavorable pour les 17-25 ans 
+- Intersectionnalités notables : 
+  - sex et race (0.16), défavorable pour les femmes noires et les femmes other races
+
+**Risque PII avec la section manager_comments** 
+- présence d'infrmations sensibles (noms, dates, adresses email, téléphones, IBAN partiels)
+- => nécessité d'anonymisation 
 
 ## 3. Processus de collecte
 
-> Origine UCI Adult Census 1994 + enrichissement Athéna RH 2026.
-
-- ...
+Origine UCI Adult Census 1994 + enrichissement Athéna RH 2026.
 
 ## 4. Preprocessing appliqué
 
-> Ce que **votre binôme** a fait dans la phase sync.
+Indentification des variables sensibles.  
+Pour l'âge, choix de tranches d'âge. Choix des groupes by
+Pas de gestion des valeurs nulles, exclues du calcul.  
+Calcul des disparate impact, à partir des selection rate, notamment l'intersectionnalité de deux variables.
 
-- ...
 
 ## 5. Usages prévus / à éviter
 
 **Usages prévus** :
-- ...
+- Faire un outil d'aide à la décision RH. 
+- Prédire le niveau de revenu d'une personne (supérieur, inférieur à 50k ), à partir de son profil. 
 
 **Usages à éviter** :
-- ...
+- Utilisation du dataset sans anonymisation.
 
 ## 6. Distribution
 
