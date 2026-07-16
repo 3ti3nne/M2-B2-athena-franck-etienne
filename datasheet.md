@@ -46,8 +46,12 @@ Rédigé par le département ressources humaines (Athéna RH), dont les managers
 **Résumé verdict éthique** :
 - DI le plus problématique : 
   - age (0.04), défavorable pour les 17-25 ans 
+  - marital status (0.1), favorables pour les Married-civ-spouse, défavorable pour les autres
 - Intersectionnalités notables : 
   - sex et race (0.16), défavorable pour les femmes noires et les femmes other races
+- Calcul effectué pour native_country, valeurs groupées en US et non US
+  la valeur de disparate impact trouvée est de 0.8, donc à la limite 
+  mais gros déséquilibre entre les groupes, beaucou plus de USA  (29170) vs non-USA ( 3 391)
 
 **Risque PII avec la section manager_comments** 
 - présence d'infrmations sensibles (noms, dates, adresses email, téléphones, IBAN partiels)
@@ -72,19 +76,25 @@ Calcul des disparate impact, à partir des selection rate, notamment l'intersect
 - Prédire le niveau de revenu d'une personne (supérieur, inférieur à 50k ), à partir de son profil. 
 
 **Usages à éviter** :
-- Utilisation du dataset sans anonymisation.
+- Utilisation du dataset sans anonymisation
+- décisions automatisées (licenciement, promotion, salaire, etc.) car présence de variables potentiellement discriminantes
+- scoring de performance individuelle, profilage, ou autre décision pour une personne, sans un Human in the loop
+- Partage en-dehors de l'équipe de RH Athéna 
 
 ## 6. Distribution
 
 - Destinataire : Athéna RH (Laurence Béthencourt, DPO)
 - Format : Parquet snappy
-- Conditions : ...
+- Conditions : 
+  - Aucun partage en-dehors de RH Athéna  
+  - En interne, anonymisation du data set avant utilisation pour entraînement
+
 
 ## 7. Maintenance
 
-- Mainteneur·euses : <prénom1>, <prénom2>
-- Version : v1.0.0 — <date>
-- Signaler un problème : ...
+- Mainteneur·euses : Franck, Étienne
+- Version : v1.0.0 — 2026-07-16 
+- Signaler un problème : Contacter contact@fastia.fr
 
 ---
 
